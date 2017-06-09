@@ -1,20 +1,21 @@
-## Download : https://www.influxdata.com/downloads/
+ Download : https://www.influxdata.com/downloads/
 
 ### InfluxDB
 
 ## Installation
-
+```
 wget https://dl.influxdata.com/influxdb/releases/influxdb-1.2.0.x86_64.rpm
 sudo yum localinstall influxdb-1.2.0.x86_64.rpm
 
 wget https://dl.influxdata.com/influxdb/releases/influxdb-1.2.0_linux_amd64.tar.gz
 tar xvfz influxdb-1.2.0_linux_amd64.tar.gz
-
+```
 ## Connect & Create Database
-
+``
 service influxdb start
 influx
 create database ${DB_NAME}
+``
 Telegraf
 
 Installation
