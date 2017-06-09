@@ -11,12 +11,13 @@ wget https://dl.influxdata.com/influxdb/releases/influxdb-1.2.0_linux_amd64.tar.
 tar xvfz influxdb-1.2.0_linux_amd64.tar.gz
 ```
 ## Connect & Create Database
-``
+`
 service influxdb start
 influx
 create database ${DB_NAME}
-``
-Telegraf
+`
+
+###Telegraf
 
 Installation
 
