@@ -1,9 +1,8 @@
 # kafka broker 설치
 ##	download
-`
 [https://kafka.apache.org/downloads](https://kafka.apache.org/downloads)
 (최신 버전을 받아서 함..)
-`
+
 ##	설치
 - Tomcat 처럼 압축만 풀어서 사용
 `
