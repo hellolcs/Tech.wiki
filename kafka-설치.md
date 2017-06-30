@@ -1,4 +1,4 @@
-# kafka broker 설치
+# kafka 설치
 ##	download
 [https://kafka.apache.org/downloads](https://kafka.apache.org/downloads)
 
@@ -7,7 +7,8 @@
 ```
 tar -xvf kafka_2.11-0.11.0.0.tgz
 ```
-##	Zookeeper 설정 및 실행 
+
+#	Zookeeper 설정 및 실행 
 -  설정 변경
 ```
 vim config/zookeeper.properties
@@ -37,9 +38,9 @@ PIDS=$(ps ax | grep java | grep -i zookeeper-gc.log| grep -v grep | awk '{print 
 bin/zookeeper-server-start.sh -daemon config/zookeeper.properties
 ```	
 
-#	kafka 설치 (설치 할게 없음..) 
+#	kafka broker 설정 및 실행 
 
-##설정 변경
+- 설정 변경
 ```
  vim config/server.properties
 
