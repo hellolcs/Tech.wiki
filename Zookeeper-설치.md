@@ -1,4 +1,4 @@
-# 설치 [파일 다운로드](http://apache.tt.co.kr/zookeeper/)
+# 설치 ([파일 다운로드])(http://apache.tt.co.kr/zookeeper/)
 - 압축 해제 및 링크 생성
 ```
 $ tar -xvf zookeeper-3.4.9.tar.gz
