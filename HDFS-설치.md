@@ -237,7 +237,8 @@ $ scp hadoop-castis.tar.bz2 10.1.1.xx
 ln -sf hadoop-2.7.1 hadoop
 ```
 
-# Zookeeper 설치 및 실행! [ZooKeeper 설치 보러가기](https://github.com/hellolcs84/Tech/wiki/Zookeeper-%EC%84%A4%EC%B9%98)
+# Zookeeper 설치 및 실행! 
+- [[ZooKeeper 설치 보러가기]](https://github.com/hellolcs84/Tech/wiki/Zookeeper-%EC%84%A4%EC%B9%98)
 
 # hadoop 실행
 - JournalNode 실행 (모든 journalnode에서 실행)
