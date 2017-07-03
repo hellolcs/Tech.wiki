@@ -35,7 +35,7 @@ $ mkdir ~/.ssh
 $ chmod 700 ~/.ssh
 $ ssh-keygen -t rsa -P ""
 $ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
-$ service sshd restart
+$ sudo service sshd restart
 ```
 
 - 공개키를 DataNode 각 서버에 배포 
