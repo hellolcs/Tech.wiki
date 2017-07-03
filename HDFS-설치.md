@@ -79,7 +79,7 @@ $ mkdir /data/tmp /data/namenode
 $ mkdir /data/tmp /data/datanode /data/userlogs
 ```
 
-### 하둡 설치([파일 다운로드](http://www.us.apache.org/dist/hadoop/common/))
+### 하둡 설치([파일 다운로드](http://hadoop.apache.org/releases.html#22+March%2C+2017%3A+Release+2.8.0+available))
 - 압축 해제
 ```
 $ mv hadoop-2.7.1.tar.gz /data
