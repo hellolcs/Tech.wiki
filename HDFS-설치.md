@@ -238,7 +238,7 @@ ln -sf hadoop-2.7.1 hadoop
 
 ### Zookeeper 설치
 
-#hadoop 실행
+# hadoop 실행
 - JournalNode 실행 (모든 journalnode에서 실행)
   * 반드시 네임노드 전에 실행 해야 함
 ```
