@@ -1,12 +1,15 @@
 # 환경 구성
-- (사전에 Java가 설치 되어 있어야 함)
+- 사전에 Java가 설치 되어 있어야 함
+- NameNode, DataNode, Qdevice 모두 해주어야 함
+
 ### user/usergroup 생성 (필요 없으면 안해도 됨)
 - 모든 서버에 hadoop 유저그룹과 hduser 유저 생성
 ```
-$ sudo addgroup hadoop
-$ sudo adduser --ingroup hadoop hduser
+$ sudo groupadd hadoop
+$ sudo useradd -g hadoop -d /data hduser
+$ passwd hduser   #passwd : castis or 사이트 규칙에 맞춰서..
 ```
-- sudoers file에 hduser 추가
+- sudouers file에 hduser 추가
 ```
 $ sudo visudo
 ----------------------------------------------------------------------------------
@@ -17,7 +20,7 @@ hduser ALL=(ALL:ALL) ALL
 $ su - hduser
 ```
 
-### ssh 설정 (공개키 생성)
+### ssh 설정 (공개키 생성 / NameNode만 진행)
 - ssh 설정 변경
 ```
 $ sudo vi /etc/ssh/sshd_config
@@ -32,6 +35,7 @@ $ mkdir ~/.ssh
 $ chmod 700 ~/.ssh
 $ ssh-keygen -t rsa -P ""
 $ cat ~/.ssh/id_rsa.pub >> ~/.ssh/authorized_keys
+$ service sshd restart
 ```
 
 - 공개키를 DataNode 각 서버에 배포 
@@ -53,6 +57,7 @@ $ sudo vi /etc/hosts
 ----------------------------------------------------------------------------------
 10.1.1.58       NameNode-01
 10.1.1.59       NameNode-02
+10.1.1.60	Hdfs-Qdevice
 10.1.1.13       DataNode-01
 10.1.1.15       DataNode-02
 10.1.1.221      DataNode-03
@@ -62,15 +67,8 @@ $ sudo vi /etc/hosts
 $ cat /etc/hosts
 ```
 
-
 # HDFS 설치 
 ### data 디렉토리 생성
-- 모든 서버에 data 디렉토리를 생성합니다.
-```
-$ sudo mkdir /data
-$ sudo chown -R hduser:hadoop /data
-```
-
 - master 서버에서만 namenode 디렉토리를 생성합니다.
 ```
 $ mkdir /data/tmp /data/namenode
@@ -79,4 +77,209 @@ $ mkdir /data/tmp /data/namenode
 - slave 서버들에서만 datanode와 userlogs 디렉토리를 생성합니다.
 ```
 $ mkdir /data/tmp /data/datanode /data/userlogs
+```
+
+### 하둡 설치([파일 다운로드](http://www.us.apache.org/dist/hadoop/common/))
+- 압축 해제
+```
+$ mv hadoop-2.7.1.tar.gz /data
+$ tar -zxf /data/hadoop-2.7.1.tar.gz
+$ cd /data
+$ ln -sf hadoop-2.7.1 hadoop
+```
+
+- 유저계정에 path설정 (Java 경로와 Hadoop 경로는 설치 경로로 할 것)
+```
+$ vi ~/.bashrc
+----------------------------------------------------------------------------------
+# Java and Hadoop variables
+export JAVA_HOME=/opt/jdk/jdk1.8.0_111/ 
+export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
+export HADOOP_HOME=/data/hadoop
+export HADOOP_PID_DIR=${HADOOP_HOME}/pids
+export HADOOP_SECURE_DN_PID_DIR=${HADOOP_PID_DIR}
+export HADOOP_CLASSPATH=${JAVA_HOME}/lib/tools.jar
+```
+
+- 시스템 path설정 (Java 경로와 Hadoop 경로는 설치 경로로 할 것)
+```
+$ vi /etc/profile
+----------------------------------------------------------------------------------
+# Java and Hadoop variables
+export JAVA_HOME=/opt/jdk/jdk1.8.0_111/ 
+export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
+export HADOOP_HOME=/data/hadoop
+export HADOOP_CLASSPATH=${JAVA_HOME}/lib/tools.jar
+```
+
+- hadoop 환경 설정
+```
+$ vi /hadoop/etc/hadoop/hadoop-env.sh
+----------------------------------------------------------------------------------
+export JAVA_HOME=/opt/jdk/jdk1.8.0_111/
+export HADOOP_PID_DIR=/data/hadoop/pids
+export HADOOP_SECURE_DN_PID_DIR=${HADOOP_PID_DIR}
+```
+
+### Hadoop 설정 변경
+- slave node 등록 (DataNode가 동작하는 모든 컴퓨터를 등록)
+```
+$ vi /hadoop/etc/hadoop/slaves
+----------------------------------------------------------------------------------
+DataNode-01
+DataNode-02
+DataNode-03
+(이하 생략...)
+```
+- journal node 등록 (Journal Node가 동작하는 모든 컴퓨터를 등록)
+```
+$ vi /hadoop/etc/hadoop/journalnodes
+----------------------------------------------------------------------------------
+NameNode-01
+NameNode-02
+Hdfs-Qdevice
+```
+- config  변경
+```
+$ vi /data/hadoop/etc/hadoop/core-site.xml
+----------------------------------------------------------------------------------
+<configuration>
+	<property>
+		<name>fs.defaultFS</name> 
+		<value>hdfs://hadoop-cluster</value> 
+	</property> 
+	<property> 
+		<name>ha.zookeeper.quorum</name> 
+		<value>NameNode-01:2181,NameNode-02:2181,Hdfs-Qdevice:2181</value> 
+	</property> 
+</configuration>
+```
+```
+$ vi /data/hadoop/etc/hadoop/hdfs-site.xml
+----------------------------------------------------------------------------------
+<configuration> 
+	<property> 
+		<name>dfs.replication</name> 
+		<value>3</value> 
+	</property> 
+	<property> 
+		<name>dfs.namenode.name.dir</name> 
+		<value>/data/hadoop/repository/dfs/namenode</value> 
+		<final>true</final> 
+	</property> 
+	<property> 
+		<name>dfs.datanode.data.dir</name> 
+		<value>/data/hadoop/repository/dfs/datanode</value> 
+		<final>true</final> 
+	</property> 
+	<property> 
+		<name>dfs.journalnode.edits.dir</name> 
+		<value>/data/hadoop/repository/dfs/journalnode</value> 
+	</property> 
+
+	<!-- HA configuration --> 
+	<property> 
+		<name>dfs.nameservices</name> 
+		<value>hadoop-cluster</value> 
+	</property> 
+	<property> 
+		<name>dfs.ha.namenodes.hadoop-cluster</name>
+		<value>nn1,nn2</value>
+	</property> 
+	<property>
+		<name>dfs.namenode.rpc-address.hadoop-cluster.nn1</name>
+		<value>NameNode-01:8020</value>
+	</property> 
+	<property> 
+		<name>dfs.namenode.rpc-address.hadoop-cluster.nn2</name> 
+		<value>NameNode-02:8020</value>
+	</property> 
+	<property> 
+		<name>dfs.namenode.http-address.hadoop-cluster.nn1</name>
+		<value>NameNode-01:50070</value>
+	</property>
+	<property> 
+		<name>dfs.namenode.http-address.hadoop-cluster.nn2</name>
+		<value>NameNode-02:50070</value> 
+	</property> 
+
+
+	<!-- Storage for edits' files --> 
+	<property> 
+		<name>dfs.namenode.shared.edits.dir</name>
+		<value>qjournal://NameNode-01:8485;NameNode-02:8485;Hdfs-Qdevice:8485/hadoop-cluster</value>
+		</property>
+	<property>
+		<name>dfs.namenode.max.extra.edits.segments.retained</name>
+		<value>1000000</value>
+	</property> 
+
+	<!-- Client failover -->
+	<property> 
+		<name>dfs.client.failover.proxy.provider.hadoop-cluster</name> 
+		<value>org.apache.hadoop.hdfs.server.namenode.ha.ConfiguredFailoverProxyProvider</value> 
+	</property>
+
+	<!-- Fencing configuration -->
+	<property> 
+		<name>dfs.ha.fencing.methods</name>
+		<value>shell(/data/zookeeper/bin/zkServer.sh --nameservice=hadoop-cluster NameNode-01:8485)</value>
+
+	</property> 
+	<!-- Automatic failover configuration -->
+	<property>
+		<name>dfs.ha.automatic-failover.enabled</name>
+		<value>true</value>
+	</property>
+</configuration>
+```
+
+### 전 노드에 배포
+- hadoop 폴더 압축 및 배포
+```
+$ cd /data
+$ tar -cvjpf hadoop-castis.tar.bz2 hadoop-2.7.1
+$ scp hadoop-castis.tar.bz2 10.1.1.xx
+```
+- Node 마다 hadoop Link 생성
+```
+cd /data
+ln -sf hadoop-2.7.1 hadoop
+```
+
+### Zookeeper 설치
+
+#hadoop 실행
+- JournalNode 실행 (모든 journalnode에서 실행)
+  * 반드시 네임노드 전에 실행 해야 함
+```
+/data/hadoop/sbin/hadoop-daemon.sh start journalnode
+```
+
+- ZKFC(ZooKeeperFailoverController) 초기화 (Active 만 진행)
+```
+$ /data/hadoop/bin/hdfs zkfs -formatZK
+```
+
+- NameNode 포맷 (Active만 진행)
+```
+$ /data/hadoop/bin/hdfs namenode -format
+```
+
+- NameNode, ZKFS 실행 (Active만 진행)
+```
+$ /data/hadoop/sbin/hadoop-daemon.sh start namenode
+$ /data/hadoop/sbin/hadoop-daemon.sh start zkfs
+```
+
+- DataNode 실행 (전체 DataNode)
+```
+$ /data/hadoop/sbin/hadoop-daemon.sh start datanode
+```
+
+- Standby NameNode 실행
+```
+$ /data/hadoop/bin/hdfs namenode -bootstrapStandby
+$ /data/hadoop/sbin/hadooop-daemon.sh start namenode
+$ /data/hadoop/sbin/hadoop-daemon.sh start zkfs
 ```
