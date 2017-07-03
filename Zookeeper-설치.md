@@ -8,6 +8,7 @@ $ ln -sf zookeeper-3.4.9 zookeeper
 # 설정
 - zoo.cfg 변경 (아래 설정 값들은 고민이 필요한 사항임..)
 ```
+$ vi zookeeper/conf/zoo.cfg
 # The number of milliseconds of each tick
 tickTime=2000
 # The number of ticks that the initial
