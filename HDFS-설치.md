@@ -245,7 +245,7 @@ ln -sf hadoop-2.7.1 hadoop
 /data/hadoop/sbin/hadoop-daemon.sh start journalnode
 ```
 
-- ZKFC(ZooKeeperFailoverController) 초기화 (Active 만 진행)
+- ZKFC(ZooKeeperFailoverController) 초기화 (Active 만 진행 / 에러 발생할 것임)
 ```
 $ /data/hadoop/bin/hdfs zkfc -formatZK
 ```
@@ -255,7 +255,7 @@ $ /data/hadoop/bin/hdfs zkfc -formatZK
 $ /data/hadoop/bin/hdfs namenode -format
 ```
 
-- NameNode, ZKFC 실행 (Active만 진행 / 에러 발생할 것임)
+- NameNode, ZKFC 실행 (Active만 진행)
 ```
 $ /data/hadoop/sbin/hadoop-daemon.sh start namenode
 $ /data/hadoop/sbin/hadoop-daemon.sh start zkfc
