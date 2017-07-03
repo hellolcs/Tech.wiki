@@ -68,32 +68,20 @@ $ cat /etc/hosts
 ```
 
 # HDFS 설치 
-### data 디렉토리 생성
-- master 서버에서만 namenode 디렉토리를 생성합니다.
-```
-$ mkdir /data/tmp /data/namenode
-```
-
-- slave 서버들에서만 datanode와 userlogs 디렉토리를 생성합니다.
-```
-$ mkdir /data/tmp /data/datanode /data/userlogs
-```
-
 ### 하둡 설치([파일 다운로드](http://hadoop.apache.org/releases.html#22+March%2C+2017%3A+Release+2.8.0+available))
 - 압축 해제
 ```
-$ mv hadoop-2.7.1.tar.gz /data
 $ tar -zxf /data/hadoop-2.7.1.tar.gz
-$ cd /data
 $ ln -sf hadoop-2.7.1 hadoop
 ```
 
-- 유저계정에 path설정 (Java 경로와 Hadoop 경로는 설치 경로로 할 것)
+- 유저계정에 path설정 (JAVA_HOME 경로와 HADOOP_HOME 경로는 설치 경로로 할 것)
+  * 해당 설명은 java의 경우 tar 파일로 받아 /usr/local/java 경로에 위치함
 ```
 $ vi ~/.bashrc
 ----------------------------------------------------------------------------------
 # Java and Hadoop variables
-export JAVA_HOME=/opt/jdk/jdk1.8.0_111/ 
+export JAVA_HOME=/usr/local/java
 export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
 export HADOOP_HOME=/data/hadoop
 export HADOOP_PID_DIR=${HADOOP_HOME}/pids
@@ -103,28 +91,31 @@ export HADOOP_CLASSPATH=${JAVA_HOME}/lib/tools.jar
 
 - 시스템 path설정 (Java 경로와 Hadoop 경로는 설치 경로로 할 것)
 ```
-$ vi /etc/profile
+$ sudo vi /etc/profile
 ----------------------------------------------------------------------------------
 # Java and Hadoop variables
-export JAVA_HOME=/opt/jdk/jdk1.8.0_111/ 
+export JAVA_HOME=/usr/local/java
 export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
 export HADOOP_HOME=/data/hadoop
+export HADOOP_PID_DIR=${HADOOP_HOME}/pids
+export HADOOP_SECURE_DN_PID_DIR=${HADOOP_PID_DIR}
 export HADOOP_CLASSPATH=${JAVA_HOME}/lib/tools.jar
 ```
-
+```
+$ source /etc/profile
+```
 - hadoop 환경 설정
 ```
-$ vi /hadoop/etc/hadoop/hadoop-env.sh
+$ vi /data/hadoop/etc/hadoop/hadoop-env.sh
 ----------------------------------------------------------------------------------
-export JAVA_HOME=/opt/jdk/jdk1.8.0_111/
+export JAVA_HOME=/usr/local/java
 export HADOOP_PID_DIR=/data/hadoop/pids
-export HADOOP_SECURE_DN_PID_DIR=${HADOOP_PID_DIR}
 ```
 
 ### Hadoop 설정 변경
 - slave node 등록 (DataNode가 동작하는 모든 컴퓨터를 등록)
 ```
-$ vi /hadoop/etc/hadoop/slaves
+$ vi /data/hadoop/etc/hadoop/slaves
 ----------------------------------------------------------------------------------
 DataNode-01
 DataNode-02
@@ -133,7 +124,7 @@ DataNode-03
 ```
 - journal node 등록 (Journal Node가 동작하는 모든 컴퓨터를 등록)
 ```
-$ vi /hadoop/etc/hadoop/journalnodes
+$ vi /data/hadoop/etc/hadoop/journalnodes
 ----------------------------------------------------------------------------------
 NameNode-01
 NameNode-02
@@ -237,13 +228,11 @@ $ vi /data/hadoop/etc/hadoop/hdfs-site.xml
 ### 전 노드에 배포
 - hadoop 폴더 압축 및 배포
 ```
-$ cd /data
 $ tar -cvjpf hadoop-castis.tar.bz2 hadoop-2.7.1
 $ scp hadoop-castis.tar.bz2 10.1.1.xx
 ```
-- Node 마다 hadoop Link 생성
+- Node 마다 hadoop Link 생성 (tar 파일 받은 노드)
 ```
-cd /data
 ln -sf hadoop-2.7.1 hadoop
 ```
 
