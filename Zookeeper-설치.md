@@ -47,3 +47,8 @@ $ tar -cvjpf zookeeper-castis zookeeper-3.4.9
 $ scp zookeeper-castis 10.1.1.x
 ```
 - 다른 서버에서도 위와 동일한 작업 진행
+
+# 실행
+```
+zookeeper/bin/zkServer.sh start
+```
