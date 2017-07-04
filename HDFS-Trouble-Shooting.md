@@ -1,4 +1,5 @@
-# DataNode
+# 실행 오류
+## DataNode
 - Incompatible ClusterIDs 오류
   * NameNode와 DataNode의 ID 불일치로 발생
   * 보통 "hadoop namenode -format" 시 namenode는 새로운 ID발급, datanode는 기존 ID사용으로 인해 발생
