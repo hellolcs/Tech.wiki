@@ -279,7 +279,7 @@ $ /data/hadoop/sbin/hadoop-daemon.sh start namenode
 - Standby NameNode 실행
 ```
 $ /data/hadoop/bin/hdfs namenode -bootstrapStandby
-$ /data/hadoop/sbin/hadooop-daemon.sh start namenode
+$ /data/hadoop/sbin/hadoop-daemon.sh start namenode
 ```
 - ZooKeeper Failover Controller 실행 (namenode 모두)
 ```
