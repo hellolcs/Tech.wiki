@@ -252,6 +252,10 @@ ln -sf hadoop-2.7.1 hadoop
 - [ZooKeeper 설치 보러가기](https://github.com/hellolcs84/Tech/wiki/Zookeeper-%EC%84%A4%EC%B9%98)
 
 # hadoop 실행
+- 실행전 라이브러리 확인
+```
+$ hadoop/bin/hadoop checknative
+```
 - JournalNode 실행 (모든 journalnode에서 실행)
   * 반드시 네임노드 전에 실행 해야 함
 ```
@@ -268,19 +272,20 @@ $ /data/hadoop/bin/hdfs zkfc -formatZK
 $ /data/hadoop/bin/hdfs namenode -format
 ```
 
-- NameNode, ZKFC 실행 (Active만 진행)
+- Active NameNode 실행
 ```
 $ /data/hadoop/sbin/hadoop-daemon.sh start namenode
-$ /data/hadoop/sbin/hadoop-daemon.sh start zkfc
 ```
 
 - Standby NameNode 실행
 ```
 $ /data/hadoop/bin/hdfs namenode -bootstrapStandby
 $ /data/hadoop/sbin/hadooop-daemon.sh start namenode
+```
+- ZooKeeper Failover Controller 실행 (namenode 모두)
+```
 $ /data/hadoop/sbin/hadoop-daemon.sh start zkfc
 ```
-
 - DataNode 실행 (전체 DataNode)
 ```
 $ /data/hadoop/sbin/hadoop-daemon.sh start datanode
