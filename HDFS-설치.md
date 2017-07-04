@@ -84,14 +84,14 @@ $ vi ~/.bashrc
 # Java and Hadoop variables
 # Java and Hadoop variables
 export JAVA_HOME=/usr/local/java
-export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
 export HADOOP_HOME=/data-cdp/hadoop
+export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
 export HADOOP_PREFIX=$HADOOP_HOME
 export HADOOP_COMMON_HOME=${HADOOP_PREFIX}
 export HADOOP_PID_DIR=${HADOOP_HOME}/pids
 export HADOOP_HDFS_HOME=${HADOOP_PREFIX}
 export HADOOP_SECURE_DN_PID_DIR=${HADOOP_PID_DIR}
-export HADOOP_CLASSPATH=${JAVA_HOME}/lib/tools.jar                                                                  
+                                                              
 ```
 
 - 시스템 path설정 (Java 경로와 Hadoop 경로는 설치 경로로 할 것)
@@ -100,14 +100,13 @@ $ sudo vi /etc/profile
 ----------------------------------------------------------------------------------
 # Java and Hadoop variables
 export JAVA_HOME=/usr/local/java
-export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
 export HADOOP_HOME=/data-cdp/hadoop
+export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
 export HADOOP_PREFIX=$HADOOP_HOME
 export HADOOP_COMMON_HOME=${HADOOP_PREFIX}
 export HADOOP_PID_DIR=${HADOOP_HOME}/pids
 export HADOOP_HDFS_HOME=${HADOOP_PREFIX}
 export HADOOP_SECURE_DN_PID_DIR=${HADOOP_PID_DIR}
-export HADOOP_CLASSPATH=${JAVA_HOME}/lib/tools.jar
                                                                      
 ```
 ```
