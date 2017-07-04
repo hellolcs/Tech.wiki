@@ -14,6 +14,11 @@ standby
 ### FailOver
 - Namenode 절체
 ```
+$ hadoop/bin/hdfs haadmin -transitionToActive nn2
+```
+- 원복
+```
+$ hadoop/bin/hdfs haadmin -transitionToStandby nn2
 $ hadoop/bin/hdfs haadmin -transitionToActive nn1
 ```
 
