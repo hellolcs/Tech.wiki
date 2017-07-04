@@ -1,4 +1,3 @@
-# 실행 오류
 ## DataNode
 - Incompatible ClusterIDs 오류
   * NameNode와 DataNode의 ID 불일치로 발생
