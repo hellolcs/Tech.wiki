@@ -274,14 +274,14 @@ $ /data/hadoop/sbin/hadoop-daemon.sh start namenode
 $ /data/hadoop/sbin/hadoop-daemon.sh start zkfc
 ```
 
-- DataNode 실행 (전체 DataNode)
-```
-$ /data/hadoop/sbin/hadoop-daemon.sh start datanode
-```
-
 - Standby NameNode 실행
 ```
 $ /data/hadoop/bin/hdfs namenode -bootstrapStandby
 $ /data/hadoop/sbin/hadooop-daemon.sh start namenode
 $ /data/hadoop/sbin/hadoop-daemon.sh start zkfc
+```
+
+- DataNode 실행 (전체 DataNode)
+```
+$ /data/hadoop/sbin/hadoop-daemon.sh start datanode
 ```
