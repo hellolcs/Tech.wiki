@@ -85,7 +85,7 @@ $ vi ~/.bashrc
 # Java and Hadoop variables
 export JAVA_HOME=/usr/local/java
 export HADOOP_HOME=/data-cdp/hadoop
-export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
+export PATH=$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH
 export HADOOP_PREFIX=$HADOOP_HOME
 export HADOOP_COMMON_HOME=${HADOOP_PREFIX}
 export HADOOP_PID_DIR=${HADOOP_HOME}/pids
@@ -101,7 +101,7 @@ $ sudo vi /etc/profile
 # Java and Hadoop variables
 export JAVA_HOME=/usr/local/java
 export HADOOP_HOME=/data-cdp/hadoop
-export PATH=$PATH:$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin
+export PATH=$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH
 export HADOOP_PREFIX=$HADOOP_HOME
 export HADOOP_COMMON_HOME=${HADOOP_PREFIX}
 export HADOOP_PID_DIR=${HADOOP_HOME}/pids
