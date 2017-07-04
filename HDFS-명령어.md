@@ -7,8 +7,23 @@ $ hadoop/bin/hdfs haadmin -getServiceState nn1
 active
 
 $ hadoop/bin/hdfs haadmin -getServiceState nn2
-standby
 ---------------------------------------
+standby
+```
+- Console Report
+```
+$ hadoop/bin/hadoop dfsadmin -report
+----------------------------------------
+Configured Capacity: 0 (0 B)
+Present Capacity: 0 (0 B)
+DFS Remaining: 0 (0 B)
+DFS Used: 0 (0 B)
+DFS Used%: NaN%
+Under replicated blocks: 0
+Blocks with corrupt replicas: 0
+Missing blocks: 0
+Missing blocks (with replication factor 1): 0
+Pending deletion blocks: 0
 ```
 
 ### FailOver
