@@ -252,7 +252,7 @@ ln -sf hadoop-2.7.1 hadoop
 
 # hadoop 실행
 - 실행전 라이브러리 확인
-  * hadoop : false 일 경우 hadoop을 Complie 후 Library 복사 필요 ([Hadoop 컴파일 보러 가기](https://github.com/hellolcs84/Tech/wiki/%5BHADOOP%5D%5BHDFS%5D-%EC%BB%B4%ED%8C%8C%EC%9D%BC))
+  * hadoop : false 일 경우 hadoop을 Complie 후 Library 복사 필요 ([Hadoop Complie 보러 가기](https://github.com/hellolcs84/Tech/wiki/%5BHADOOP%5D%5BHDFS%5D-%EC%BB%B4%ED%8C%8C%EC%9D%BC))
 ```
 $ hadoop/bin/hadoop checknative -a
 ----------------------------------------------------
