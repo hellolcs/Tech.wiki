@@ -120,7 +120,7 @@ export JAVA_HOME=/usr/local/java (수정)
 export HADOOP_PID_DIR=/data/hadoop/pids (수정)
 
 export HADOOP_COMMON_LIB_NATIVE_DIR=${HADOOP_PREFIX}/lib/native
-export HADOOP_OPTS="${HADOOP_OPTS} -Djava.library.path=$HADOOP_PREFIX/lib"
+export HADOOP_OPTS="${HADOOP_OPTS} -Djava.library.path=$HADOOP_PREFIX/lib/native"
 ```
 
 ### Hadoop 설정 변경
@@ -252,9 +252,20 @@ ln -sf hadoop-2.7.1 hadoop
 
 # hadoop 실행
 - 실행전 라이브러리 확인
+  * hadoop : false 일 경우 hadoop을 Complie 후 Library 복사 필요 ([Hadoop 컴파일 보러 가기](https://github.com/hellolcs84/Tech/wiki/%5BHADOOP%5D%5BHDFS%5D-%EC%BB%B4%ED%8C%8C%EC%9D%BC))
 ```
-$ hadoop/bin/hadoop checknative
+$ hadoop/bin/hadoop checknative -a
+----------------------------------------------------
+Native library checking:
+hadoop:  true /data-cdp/hadoop-2.8.0/lib/native/libhadoop.so.1.0.0
+zlib:    true /lib64/libz.so.1
+snappy:  false 
+lz4:     true revision:10301
+bzip2:   true /lib64/libbz2.so.1
+openssl: true /usr/lib64/libcrypto.so
+17/07/04 18:05:24 INFO util.ExitUtil: Exiting with status 1
 ```
+
 - JournalNode 실행 (모든 journalnode에서 실행)
   * 반드시 네임노드 전에 실행 해야 함
 ```
