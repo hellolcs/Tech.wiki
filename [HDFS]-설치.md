@@ -3,12 +3,24 @@
 - NameNode, DataNode, Qdevice 모두 해주어야 함
 
 ### user/usergroup 생성 (필요 없으면 안해도 됨)
-- 모든 서버에 hadoop 유저그룹과 hduser 유저 생성
-```
+- Case1 : 별도 스토리지를 마운트 하지 않을 경우
+  * 모든 서버에 hadoop 유저그룹과 hduser 유저 생성
+````
 $ sudo groupadd hadoop
 $ sudo useradd -g hadoop -d /data hduser
 $ passwd hduser   #passwd : castis or 사이트 규칙에 맞춰서..
-```
+````
+  * Case2 : 별도 스토리지를 마운트 할 경우
+``
+$ sudo groupadd hadoop
+$ sudo useradd -g hadoop hduser
+$ passwd hduser   #passwd : castis or 사이트 규칙에 맞춰서..
+
+# 스토리지 마운트!
+$ usermod -d [마운트 포인트] hduser
+````
+
+
 - sudouers file에 hduser 추가
 ```
 $ sudo visudo
