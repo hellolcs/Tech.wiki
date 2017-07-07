@@ -6,9 +6,10 @@ $ ln -sf zookeeper-3.4.9 zookeeper
 ```
 
 # 설정
-- zoo.cfg 변경 (아래 설정 값들은 고민이 필요한 사항임..)
+- zoo.cfg 변경
 ```
 $ vi zookeeper/conf/zoo.cfg
+-----------------------------------------------
 # The number of milliseconds of each tick
 tickTime=2000
 # The number of ticks that the initial
@@ -30,6 +31,13 @@ maxSessionTimeout=60000
 server.1=hadoop:2888:3888
 server.2=hadoop01:2888:3888
 server.3=hadoop02:2888:3888
+```
+- 로그 경로 변경
+```
+$ vim zookeeper/bin/zkEnv.sh
+-----------------------------------------------
+# 하단부에 추가
+ZOO_LOG_DIR=/data2/log/zoo_log
 ```
 - ID 생성 (자신에 맞는 ID로 생성)
 ```
