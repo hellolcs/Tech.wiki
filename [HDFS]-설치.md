@@ -72,8 +72,8 @@ $ cat /etc/hosts
 ### 하둡 설치([파일 다운로드](http://hadoop.apache.org/releases.html#22+March%2C+2017%3A+Release+2.8.0+available))
 - 압축 해제
 ```
-$ tar -zxf /data/hadoop-2.7.1.tar.gz
-$ ln -sf hadoop-2.7.1 hadoop
+$ tar -zxf /data/hadoop-2.8.0.tar.gz
+$ ln -sf hadoop-2.8.0 hadoop
 ```
 
 - 유저계정에 path설정 (JAVA_HOME 경로와 HADOOP_HOME 경로는 설치 경로로 할 것)
