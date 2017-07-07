@@ -82,9 +82,8 @@ $ ln -sf hadoop-2.8.0 hadoop
 $ vi ~/.bashrc
 ----------------------------------------------------------------------------------
 # Java and Hadoop variables
-# Java and Hadoop variables
 export JAVA_HOME=/usr/local/java
-export HADOOP_HOME=/data-cdp/hadoop
+export HADOOP_HOME=/data/hadoop
 export PATH=$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH
 export HADOOP_PREFIX=$HADOOP_HOME
 export HADOOP_COMMON_HOME=${HADOOP_PREFIX}
@@ -100,7 +99,7 @@ $ sudo vi /etc/profile
 ----------------------------------------------------------------------------------
 # Java and Hadoop variables
 export JAVA_HOME=/usr/local/java
-export HADOOP_HOME=/data-cdp/hadoop
+export HADOOP_HOME=/data/hadoop
 export PATH=$JAVA_HOME/bin:$HADOOP_HOME/bin:$HADOOP_HOME/sbin:$PATH
 export HADOOP_PREFIX=$HADOOP_HOME
 export HADOOP_COMMON_HOME=${HADOOP_PREFIX}
