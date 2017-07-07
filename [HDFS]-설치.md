@@ -11,7 +11,7 @@ $ sudo useradd -g hadoop -d /data hduser
 $ passwd hduser   #passwd : castis or 사이트 규칙에 맞춰서..
 ````
   * Case2 : 별도 스토리지를 마운트 할 경우
-``
+````
 $ sudo groupadd hadoop
 $ sudo useradd -g hadoop hduser
 $ passwd hduser   #passwd : castis or 사이트 규칙에 맞춰서..
