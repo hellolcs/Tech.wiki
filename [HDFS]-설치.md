@@ -17,6 +17,7 @@ $ sudo useradd -g hadoop hduser
 $ passwd hduser   #passwd : castis or 사이트 규칙에 맞춰서..
 
 # 스토리지 마운트! (/data에 마운트 했다고 가정)
+
 $ usermod -d /data hduser
 $ cp /home/hduser/.bash* /data/
 ````
