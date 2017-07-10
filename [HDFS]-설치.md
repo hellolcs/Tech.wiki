@@ -137,7 +137,7 @@ export HADOOP_OPTS="${HADOOP_OPTS} -Djava.library.path=$HADOOP_PREFIX/lib/native
 ```
 
 ### Hadoop 설정 변경
-- slave node 등록 (DataNode가 동작하는 모든 컴퓨터를 등록)
+- slave node 등록 (DataNode가 동작하는 모든 컴퓨터를 등록 / include_server 사용시 필요 없음???)
 ```
 $ vi /data/hadoop/etc/hadoop/slaves
 ----------------------------------------------------------------------------------
@@ -247,6 +247,11 @@ $ vi /data/hadoop/etc/hadoop/hdfs-site.xml
 		<value>true</value>
 	</property>
 </configuration>
+```
+- 필요 파일 생성
+```
+$ touch /data/hadoop/etc/hadoop/include_server
+$ touch /data/hadoop/etc/hadoop/exclude_server
 ```
 
 ### 전 노드에 배포
