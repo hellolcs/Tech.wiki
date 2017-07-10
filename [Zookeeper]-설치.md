@@ -22,7 +22,6 @@ syncLimit=5
 # do not use /tmp for storage, /tmp here is just
 # example sakes.
 dataDir=/data/zookeeper/tmp
-dataLogDir=/data/log/zoo_log
 # the port at which the clients will connect
 clientPort=2181
 # the maximum number of client connections.
@@ -32,6 +31,13 @@ maxSessionTimeout=60000
 server.1=hadoop:2888:3888
 server.2=hadoop01:2888:3888
 server.3=hadoop02:2888:3888
+```
+- log 폴더 변경
+```
+$ vim zookeeper/bin/zkEnv.sh
+-----------------------------------------------
+(하단에 추가)
+ZOO_LOG_DIR=/data2/log/zoo_log
 ```
 - ID 생성 (자신에 맞는 ID로 생성)
 ```
